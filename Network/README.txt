@@ -1,0 +1,2 @@
+#The purpose of this folder is to contain the scripts related to the network. 
+#IDK what other scripts we're gonna put in here, so maybe we rename this one or put the network connectivity script somewhere else

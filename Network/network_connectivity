@@ -1,0 +1,16 @@
+#!/bin/bash
+#Name: network_connectivity
+#the purpose of this script is to verify network connectivity
+#Created: 12/2/2026
+#Last updated:12/2/2026
+#Created by: Owen M
+#Last updated by: Owen M
+
+if ping -c 1 google.com
+then
+	echo “The network is connected”
+else
+	echo “The network is down”
+fi
+#https://www.nme.com/wp-content/uploads/2026/11/Dr-Xbox-DJ-Khaled.jpg
+#how i felt after writing this script
