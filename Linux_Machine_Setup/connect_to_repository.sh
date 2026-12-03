@@ -1,28 +1,16 @@
 #!/bin/bash
-#Name: Connect_to_Repository
+#Name: connect_to_repository
 #The purpose of this script is to connect a Linux Machine to the repository.
 #Created: 10/30/2026
-#Last Updated: 10/30/2026
+#Last Updated: 11/28/2026
 #Created by: Lily K
 #Last Updated by: Lily K
 
 #Variables
-hostname=hostname
-check=systemd status git 
-name= "name"
-email= "email"
+hostname= hostname
 
-#Communication for User
-echo "Now running Connected_to_Repository Script for Machine $hostname"
+echo "Now running connected_to_repository Script for Machine $hostname"
 
-#Git connection
-echo "Checking for Git Installation..."
-if [$check = "service not found"]
-echo "Installing Git"
-apt install git
-else
-echp "Git is installed"
-fi
 
 git remote add origin https://github.com/Be-Bot-Be/Linux_Scripting_Project.git
 
@@ -33,7 +21,13 @@ read $name
 echo "email:"
 read $email
 
-git config user.name $name
-git config user.email $email
+git config --global user.name $name
+git config --global user.email $email
 
-exit
+sudo apt install gh -y
+
+gh auth login
+
+
+
+exit 0

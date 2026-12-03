@@ -1,5 +1,5 @@
 #!/bin/bash
-#Name: Pull_From_Repository
+#Name: pull_from_repository
 #The purpose of this script is to pull the most recent scripts from the repository.
 #Created: 10/30/2026
 #Last Updated: 10/30/2026
@@ -22,6 +22,7 @@ echo "You have following updates $fetch_count would you like to continue?(y/n)"
 read $awns
 
 if [$awns = "y"]
+then
 git pull
 else
 exit
