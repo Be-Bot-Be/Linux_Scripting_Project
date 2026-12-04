@@ -24,3 +24,4 @@ echo "Backup complete: $(date)"
 
 # ===Run every day at 2 AM====
 0 2 * * * /home/user/Storage_Management/backup_directory.sh
+exit 0

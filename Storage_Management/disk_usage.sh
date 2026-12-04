@@ -5,6 +5,19 @@
 #Last updated:12/2/2026
 #Created by: Owen M
 #Last updated by: Owen M
+#variables
 
-¯\(ツ)/¯
-#i'll work on this later
+USAGE=$(df -h / | awk 'NR==2 {print $5}')
+THRESHOLD=80%
+
+if [ "${USAGE%?}" -gt "$THRESHOLD" ]; then
+    echo "Disk usage is above threshold: $USAGE" >> disk_alert.log 
+
+else
+    echo "Disk usage is within limits: $USAGE"
+fi
+#awk 'NR==2 {print $5}' should theoretically look at the use% column
+
+
+
+exit 0
