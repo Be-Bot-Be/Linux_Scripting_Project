@@ -5,20 +5,30 @@
 #Last updated:12/3/2026
 #Created by: Owen M
 #Last updated by: Owen M
-#variables
 
+#Variables
 USAGE=$(df -h / | awk 'NR==2 {print $5}')
 THRESHOLD=80
 
-date %F >> disk_alert
+#Records date and time into the report
+date "+%F +%T" >> disk_alert.log
+
+#Checks disk usage
 if [ "${USAGE%?}" -gt "$THRESHOLD" ]; then
     echo "Disk usage is above threshold: $USAGE" | tee -a disk_alert.log 
 
 else
     echo "Disk usage is within limits: $USAGE" | tee -a disk_alert.log 
 fi
-#awk 'NR==2 {print $5}' should theoretically look at the use% column
 
+#CPU Statistics
+echo "CPU Statistics: "
+cpustat 1 1 | tee -a disk_alert.log
 
+#I/O Statistics
+echo "I/O Statistics: "
+iostat | tee -a disk_alert.log
+
+echo "Data recorded to disk_alert.log"
 
 exit 0
