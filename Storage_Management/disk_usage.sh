@@ -1,6 +1,7 @@
 #!/bin/bash
 #Name: disk_alert
-#the purpose of this script is to check the available disk space on the machine and alert the user if it exceeds a certain amount
+#The purpose of this script is to create a report detailing various system information, and to also alert the user if disk usage is exceeded a certain threshold
+#Make sure to have both cpustat and sysstat installed on your machine before running this script
 #Created: 12/2/2026
 #Last updated:12/3/2026
 #Created by: Owen M
