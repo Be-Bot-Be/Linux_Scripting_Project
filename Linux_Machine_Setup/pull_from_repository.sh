@@ -25,7 +25,7 @@ if [$awns = "y"]
 then
 git pull
 else
-exit
+exit 0
 fi
 
-exit
+exit 0
