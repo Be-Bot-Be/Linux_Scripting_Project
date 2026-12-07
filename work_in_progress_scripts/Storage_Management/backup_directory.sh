@@ -14,22 +14,34 @@ DATE=$(date +%F)
 mkdir -p "$BACKUP/$DATE"
 
 # Back up only important directories
-rsync -avh /home/ "$BACKUP/$DATE/home/"
-rsync -avh /etc/ "$BACKUP/$DATE/etc/"
-rsync -avh /var/ "$BACKUP/$DATE/var"
+rsync -ah /home/ "$BACKUP/$DATE/home/"
+rsync -ah /etc/ "$BACKUP/$DATE/etc/"
+rsync -ah /var/ "$BACKUP/$DATE/var"
 
 #Basic error handling
-if rsync -avh /home/ "$BACKUP/$DATE/home/" ; then
-    echo "Home directory backup successfull!"
+if rsync -ah /home/ "$BACKUP/$DATE/home/" ; then
+    echo "/home directory backup successfull!"
 else
-    echo "Home directory backup failed!"
+    echo "/home directory backup failed!"
+fi
+
+if rsync -ah /etc/ "$BACKUP/$DATE/etc/" ; then
+    echo "/etc directory backup successfull!"
+else
+    echo "/etc directory backup failed!"
+fi
+
+if rsync -ah /var/ "$BACKUP/$DATE/var" ; then
+    echo "/var directory backup successfull!"
+else
+    echo "/var directory backup failed!"
 fi
 
 # Delete backups older than 7 days
 find "$BACKUP" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rm -rf {} \;
 echo "Backup complete: $(date)" | tee -a backup.log
 
-# === Cron schedue: Runs every day at 2 AM====
+# === Cron schedule: Runs every day at 2 AM====
 #0 2 * * * /home/user/Storage_Management/backup_directory.sh
 
 exit 0
