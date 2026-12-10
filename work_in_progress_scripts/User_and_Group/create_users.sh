@@ -10,39 +10,39 @@ echo "Before continuing ensure the file being used is set up with the colums of 
 echo "Name of the file uploaded: "
 read fileName
 
-awk '{ print $1 }' $fileName > text_userID.txt
-awk '{ print $2 }' $fileName > text_userF.txt
-awk '{ print $3 }' $fileName > text_userL.txt
-awk '{ print $4 }' $fileName > text_userTemp.txt
+awk -F ',' '{ print $1 }' $fileName > text_userID.txt
+awk -F ',' '{ print $2 }' $fileName > text_userF.txt
+awk -F ',' '{ print $3 }' $fileName > text_userL.txt
+awk -F ',' '{ print $4 }' $fileName > text_userTemp.txt
 
 readarray -t array_userID < text_userID.txt
 readarray -t array_userF < text_userF.txt
 readarray -t array_userL < text_userL.txt
 readarray -t array_userTemp < text_userTemp.txt
 
-$userT = date -d "+60 days"
-$i =0
+userT =$(date -d "+60 days")
+i=0
 
-for $i in ${array_userID[*]}
+for userID in "${array_userID[@]}"
 do
-$userFN = array_userF[i] + " " + array_userL[i]
+userFN ="${array_userF[i]} ${array_userL[i]}"
 
-if [id "array_userID" =! /dev/null]
+if [id "$userID" &>/dev/null]
 then
 
 #Setting up the user account
-if [array_userTemp[i] == "yes" -o "Yes"]
+if [ "${array_userTemp[i]}" == "yes" -o "${array_userTemp[i]}" == "Yes"]
 then
-useradd array_userID[i] -c $userFN -e $userT -m
+useradd "$userID" -c "$userFN" -e "$userT" -m
 else
-useradd array_userID[i]-c $userFN -m
+useradd "$userID" -c "$userFN" -m
 fi
 
 else 
 echo "User $userFN is already created"
 fi
 
-$i = $i + 1
+i=$((i + 1))
 done
 
 echo "Users are created:"
