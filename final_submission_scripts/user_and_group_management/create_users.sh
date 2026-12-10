@@ -31,7 +31,7 @@ if ! id "$userID" &>/dev/null
 then
 
 #Setting up the user account
-if [ "${array_userTemp[i]}" == "yes" -o "${array_userTemp[i]}" == "Yes"]
+if [ "${array_userTemp[i]}" == "yes" -o "${array_userTemp[i]}" == "Yes" ]
 then
 useradd "$userID" -c "$userFN" -e "$userT" -m
 else
