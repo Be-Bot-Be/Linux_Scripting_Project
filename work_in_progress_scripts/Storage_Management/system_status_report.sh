@@ -30,6 +30,6 @@ cpustat 1 1 | tee -a system_status_report.log
 echo "I/O Statistics: "
 iostat | tee -a system_status_report.log
 
-echo "Data recorded to system_status_report"
+echo "Data recorded to system_status_report.log"
 
 exit 0
