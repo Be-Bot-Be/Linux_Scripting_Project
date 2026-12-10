@@ -20,14 +20,14 @@ readarray -t array_userF < text_userF.txt
 readarray -t array_userL < text_userL.txt
 readarray -t array_userTemp < text_userTemp.txt
 
-userT =$(date -d "+60 days" '+%F')
+userT=$(date -d "+60 days" '+%F')
 i=0
 
 for userID in "${array_userID[@]}"
 do
-userFN ="${array_userF[i]} ${array_userL[i]}"
+userFN="${array_userF[i]} ${array_userL[i]}"
 
-if [id "$userID" &>/dev/null]
+if ! id "$userID" &>/dev/null
 then
 
 #Setting up the user account
