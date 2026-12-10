@@ -42,6 +42,6 @@ find "$BACKUP" -mindepth 1 -maxdepth 1 -type d -mtime +7 -exec rm -rf {} \;
 echo "Backup complete: $(date)" | tee -a backup.log
 
 # ===Run every day at 2 AM====
-#anacron: 1 5 backup_directory /home/backup_directory
-#anacron: 1 5 backup_directory /home/backup_directory
+#cron: 0 2 * * * /home/backup_directory
+#anacron: 1 5 backup_directory /home/backup
 exit 0
