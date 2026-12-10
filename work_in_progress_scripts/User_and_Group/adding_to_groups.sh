@@ -16,18 +16,10 @@ awk '{ print $5 }' $fileName > text_userG.txt
 readarray -t array_userID < text_userID.txt
 readarray -t array_userG < text_userG.txt
 
-i=0
+$i =0
 
-for userID in "${array_userID[@]}"
+for $i in ${array_userID[*]}
 do
-
-grouName="${array_userG[i]}"
-
-usermod -g "$groupName" "$userID"
-
-i=$((i + 1))
-done
-
-echo "Users are added to groups"
+cat /etc/passwd
 
 exit 0
