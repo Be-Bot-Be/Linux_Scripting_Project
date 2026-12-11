@@ -1,5 +1,5 @@
 #!/bin/bash
-#Name: disk_usage
+#Name: system_status_report
 #The purpose of this script is to create a report detailing various system information, and to also alert the user if disk usage is exceeded a certain threshold
 #Make sure to have both cpustat and sysstat installed on your machine before running this script
 #Created: 12/2/2026
